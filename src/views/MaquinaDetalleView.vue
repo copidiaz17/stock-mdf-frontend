@@ -9,7 +9,7 @@
         <p class="subtitulo">
           <span :class="['tag', estado.clase]">{{ estado.texto }}</span>
           <template v-if="maquina.Obra">
-            &nbsp;{{ maquina.estado === 'en_uso' ? 'en' : 'última obra:' }} {{ maquina.Obra.nombre }}
+            &nbsp;{{ ['en_uso', 'en_desuso'].includes(maquina.estado) ? 'en' : 'última obra:' }} {{ maquina.Obra.nombre }}
           </template>
         </p>
       </div>
@@ -83,7 +83,7 @@
         </table>
       </div>
       <p v-else class="vacio">Sin movimientos.</p>
-      <p class="muted">Los traslados, reparaciones y bajas se cargan desde la obra donde está la máquina.</p>
+      <p class="muted">Los traslados, el uso / desuso, las reparaciones y las bajas se cargan desde la obra donde está la máquina (pestaña Maquinaria).</p>
     </div>
   </div>
 </template>

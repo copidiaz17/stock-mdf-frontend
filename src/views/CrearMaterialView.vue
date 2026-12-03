@@ -34,8 +34,8 @@
         </div>
 
         <p class="nota-herramientas">
-          Las herramientas y máquinas no se cargan acá: van en la obra, pestaña
-          "Herramientas y maquinarias".
+          Las herramientas y las máquinas no se cargan acá: van en la obra, pestaña
+          "Herramientas" o "Maquinaria".
         </p>
 
         <button

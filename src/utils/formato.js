@@ -24,9 +24,16 @@ export const UNIDADES = [
 
 export const ESTADOS_MAQUINA = {
   en_uso: { texto: "En uso", clase: "tag-verde" },
+  en_desuso: { texto: "En desuso", clase: "tag-violeta" },
   en_reparacion: { texto: "En reparación", clase: "tag-amarillo" },
   baja: { texto: "De baja", clase: "tag-gris" },
 };
+
+// Herramientas por cantidad: de las que hay en la obra, cuáles se usan.
+export const ESTADOS_HERRAMIENTA = [
+  { valor: "en_uso", texto: "En uso" },
+  { valor: "en_desuso", texto: "En desuso" },
+];
 
 export const MOTIVOS_BAJA = [
   { valor: "rota", texto: "Rota" },
@@ -42,11 +49,17 @@ export function textoMotivo(valor) {
 // Movimientos de herramientas por cantidad.
 export function textoMovimientoHerramienta(mov) {
   const otra = mov.ObraRelacionada?.nombre;
+  // Alta, traslado o baja de las que estaban en desuso: se aclara.
+  const desuso = mov.estado === "en_desuso" ? " · en desuso" : "";
   switch (mov.tipo) {
-    case "ingreso": return { texto: "Alta", clase: "tag-verde" };
-    case "traslado_salida": return { texto: `Trasladada a ${otra || "otra obra"}`, clase: "tag-azul" };
-    case "traslado_ingreso": return { texto: `Llegó de ${otra || "otra obra"}`, clase: "tag-azul" };
-    case "baja": return { texto: `Baja (${textoMotivo(mov.motivo)})`, clase: "tag-rojo" };
+    case "ingreso": return { texto: `Alta${desuso}`, clase: "tag-verde" };
+    case "traslado_salida": return { texto: `Trasladada a ${otra || "otra obra"}${desuso}`, clase: "tag-azul" };
+    case "traslado_ingreso": return { texto: `Llegó de ${otra || "otra obra"}${desuso}`, clase: "tag-azul" };
+    case "baja": return { texto: `Baja (${textoMotivo(mov.motivo)})${desuso}`, clase: "tag-rojo" };
+    case "cambio_estado":
+      return mov.estado === "en_desuso"
+        ? { texto: "Pasó a desuso", clase: "tag-violeta" }
+        : { texto: "Volvió a usarse", clase: "tag-verde" };
     case "salida": return { texto: "Salida (carga vieja)", clase: "tag-gris" };
     default: return { texto: mov.tipo, clase: "tag-gris" };
   }
@@ -59,6 +72,8 @@ export function textoMovimientoMaquina(mov) {
   switch (mov.tipo) {
     case "alta": return { texto: `Alta en ${destino || "—"}`, clase: "tag-verde" };
     case "traslado": return { texto: `${origen || "—"} → ${destino || "—"}`, clase: "tag-azul" };
+    case "desuso": return { texto: `Pasó a desuso (en ${origen || "—"})`, clase: "tag-violeta" };
+    case "uso": return { texto: `Volvió a usarse (en ${origen || "—"})`, clase: "tag-verde" };
     case "reparacion": return { texto: `A reparación (desde ${origen || "—"})`, clase: "tag-amarillo" };
     case "vuelta": return { texto: `Volvió de reparación a ${destino || "—"}`, clase: "tag-verde" };
     case "baja": return { texto: `Baja: ${textoMotivo(mov.motivo)}`, clase: "tag-rojo" };

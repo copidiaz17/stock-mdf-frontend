@@ -3,7 +3,7 @@
     <div class="encabezado">
       <div>
         <h2>🚜 Máquinas</h2>
-        <p class="subtitulo">Dónde está cada máquina. Para agregar una, entrá a la obra → Herramientas y maquinarias.</p>
+        <p class="subtitulo">Dónde está cada máquina. Para agregar una o cambiarle el estado, entrá a la obra → Maquinaria.</p>
       </div>
     </div>
 
@@ -22,8 +22,9 @@
       <div class="campo">
         <label>Estado</label>
         <select v-model="estado" class="control" @change="cargar">
-          <option value="activas">En uso y en reparación</option>
+          <option value="activas">Todas menos las de baja</option>
           <option value="en_uso">En uso</option>
+          <option value="en_desuso">En desuso</option>
           <option value="en_reparacion">En reparación</option>
           <option value="baja">De baja</option>
           <option value="todas">Todas</option>
@@ -70,12 +71,13 @@
       <div class="tabla-scroll">
         <table>
           <thead>
-            <tr><th>Obra</th><th class="num">En uso</th><th class="num">En reparación</th></tr>
+            <tr><th>Obra</th><th class="num">En uso</th><th class="num">En desuso</th><th class="num">En reparación</th></tr>
           </thead>
           <tbody>
             <tr v-for="r in resumenPorObra" :key="r.obra">
               <td>{{ r.obra }}</td>
               <td class="num">{{ r.en_uso }}</td>
+              <td class="num">{{ r.en_desuso }}</td>
               <td class="num">{{ r.en_reparacion }}</td>
             </tr>
           </tbody>
@@ -119,8 +121,9 @@ export default {
       for (const m of this.maquinas) {
         if (m.estado === "baja") continue;
         const obra = m.Obra?.nombre || "—";
-        if (!porObra.has(obra)) porObra.set(obra, { obra, en_uso: 0, en_reparacion: 0 });
-        porObra.get(obra)[m.estado]++;
+        if (!porObra.has(obra)) porObra.set(obra, { obra, en_uso: 0, en_desuso: 0, en_reparacion: 0 });
+        const fila = porObra.get(obra);
+        fila[m.estado] = (fila[m.estado] || 0) + 1;
       }
       return [...porObra.values()].sort((a, b) => a.obra.localeCompare(b.obra));
     },

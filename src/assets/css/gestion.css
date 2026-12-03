@@ -215,6 +215,7 @@ tbody tr:hover { background: var(--color-surface-2, rgba(255, 255, 255, 0.04)); 
 .tag-amarillo { color: var(--color-yellow, #f0a020); }
 .tag-azul     { color: var(--color-blue, #6f8cff); }
 .tag-gris     { color: var(--color-text-muted, #999); }
+.tag-violeta  { color: var(--color-violet, #8b5cf6); }
 
 .codigo-maq {
   font-family: ui-monospace, Consolas, monospace;

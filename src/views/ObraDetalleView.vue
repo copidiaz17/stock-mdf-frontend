@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <!-- Materiales por un lado; herramientas y máquinas por otro -->
+    <!-- Materiales, herramientas y maquinaria, cada uno por separado -->
     <div class="pestanas">
       <button
         :class="['pestana', { activa: pestana === 'materiales' }]"
@@ -43,12 +43,20 @@
         :class="['pestana', { activa: pestana === 'herramientas' }]"
         @click="pestana = 'herramientas'"
       >
-        🛠 Herramientas y maquinarias
+        🛠 Herramientas
+      </button>
+      <button
+        :class="['pestana', { activa: pestana === 'maquinas' }]"
+        @click="pestana = 'maquinas'"
+      >
+        🚜 Maquinaria
       </button>
     </div>
 
     <HerramientasObra
-      v-if="pestana === 'herramientas'"
+      v-if="pestana !== 'materiales'"
+      :key="pestana"
+      :seccion="pestana"
       :obra-id="id"
       :obra-nombre="obra.nombre || ''"
     />
@@ -263,8 +271,8 @@ export default {
 
   data() {
     return {
-      // Se mantiene al cambiar de obra: si estás mirando herramientas,
-      // seguís en herramientas.
+      // materiales | herramientas | maquinas. Se mantiene al cambiar de
+      // obra: si estás mirando herramientas, seguís en herramientas.
       pestana: "materiales",
       obra: {},
       materiales: [],
@@ -563,7 +571,7 @@ export default {
 .btn-obra-verde { background-color: var(--color-green, #28a745); }
 .btn-obra-rojo  { background-color: var(--color-red, #dc2626); }
 
-/* PESTAÑAS: materiales / herramientas y maquinarias */
+/* PESTAÑAS: materiales / herramientas / maquinaria */
 .pestanas {
   display: flex;
   flex-wrap: wrap;
@@ -588,6 +596,11 @@ export default {
 .pestana.activa {
   color: var(--color-accent, #f0c040);
   border-bottom-color: var(--color-accent, #f0c040);
+}
+/* En el celular las tres pestañas entran en una fila. */
+@media (max-width: 520px) {
+  .pestanas { gap: 0; flex-wrap: nowrap; }
+  .pestana { padding: 8px 7px; font-size: 0.85rem; white-space: nowrap; }
 }
 
 .panel-dividido {
